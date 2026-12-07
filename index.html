@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="ContaCerta Contabilidade — site de demonstração de escritório de contabilidade fictício em São Roque-SP.">
+<title>ContaCerta Contabilidade — São Roque-SP | Site de Demonstração</title>
+<style>
+:root{--bg:#f7f9fc;--surface:#ffffff;--surface2:#eaf0f8;--text:#1c2733;--muted:#5a6b7d;--accent:#1f5fa8;--accent2:#1a7f64;--border:#d5e0ee;--header:#ffffff;--shadow:0 4px 18px rgba(0,0,0,.08);--radius:16px}
+@media (prefers-color-scheme: dark){:root{--bg:#12181f;--surface:#1b242e;--surface2:#232f3c;--text:#eef3f8;--muted:#aebfcc;--accent:#6aa6e8;--accent2:#4cc39a;--border:#334353;--header:#18212b;--shadow:0 4px 18px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1120px,92%);margin:0 auto}
+.demo-badge{position:fixed;bottom:14px;right:14px;z-index:60;background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;padding:.55rem .9rem;border-radius:999px;box-shadow:var(--shadow)}
+.topbar{background:var(--accent2);color:#fff;text-align:center;font-size:.85rem;padding:.4rem 1rem}
+header.site-header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{font-size:1.35rem;font-weight:800;color:var(--text)}
+.logo span{color:var(--accent)}
+nav.main-nav ul{display:flex;gap:1.2rem;list-style:none}
+nav.main-nav a{color:var(--text);font-weight:600}
+.menu-btn{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .8rem;font-size:1.1rem;cursor:pointer;color:var(--text)}
+.hero{padding:3rem 0 2rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.4rem;line-height:1.15;margin-bottom:1rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);margin-bottom:1.4rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;border:none;cursor:pointer;font-size:1rem}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.secondary{background:var(--accent2)}
+.hero img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+section{padding:2.8rem 0}
+section h2{font-size:1.9rem;margin-bottom:.5rem}
+.section-sub{color:var(--muted);margin-bottom:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem}
+.card-body h3{margin-bottom:.4rem}
+.card-body p{color:var(--muted);font-size:.95rem}
+.price{font-weight:800;color:var(--accent2);margin-top:.6rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.filter-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:.5rem 1rem;border-radius:999px;cursor:pointer;font-weight:600}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search-row{margin-bottom:1.4rem}
+.search-row label{font-weight:700;display:block;margin-bottom:.3rem}
+.search-row input,form.sim-form input,form.sim-form select{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem}
+.sim-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.sim-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+form.sim-form{display:grid;gap:1rem}
+form.sim-form label{font-weight:700;display:block;margin-bottom:.3rem}
+.result-box{background:var(--surface2);border:1px dashed var(--accent);border-radius:var(--radius);padding:1.4rem;min-height:180px}
+.result-box h3{margin-bottom:.6rem}
+.hidden{display:none}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.testimonial{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.stars{color:#f1a81c;font-size:1.1rem;letter-spacing:.1rem;margin-bottom:.5rem}
+.testimonial p{color:var(--muted)}
+.testimonial footer{margin-top:.8rem;font-weight:700}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem}
+.contact-box h3{margin-bottom:.8rem}
+.contact-box ul{list-style:none}
+.contact-box li{margin-bottom:.5rem;color:var(--muted)}
+footer.site-footer{background:var(--surface2);border-top:1px solid var(--border);padding:2rem 0;margin-top:1rem}
+footer.site-footer p{color:var(--muted);font-size:.92rem;margin-bottom:.5rem;text-align:center}
+@media (max-width:760px){.hero-grid,.sim-wrap,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:1.9rem}.menu-btn{display:block}nav.main-nav{display:none;width:100%}nav.main-nav.open{display:block}nav.main-nav ul{flex-direction:column;padding:1rem 0}.header-inner{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="topbar">Site de demonstração • Portfólio — negócio fictício, sem atendimento real</div>
+<div class="demo-badge">Site de demonstração • Portfólio</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#inicio">Conta<span>Certa</span> Contabilidade</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#catalogo">Áreas</a></li>
+        <li><a href="#simulador">Simulador</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="inicio">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="hero-title">Contabilidade sem complicação para a sua empresa em <em>São Roque</em></h1>
+        <p>Abertura de empresa, impostos em dia, folha de pagamento e orientação para MEI, ME e pequenas empresas. A ContaCerta é um escritório fictício criado para demonstração de portfólio.</p>
+        <p><a class="btn" href="#simulador">Simular honorários</a> <a class="btn secondary" href="#catalogo">Ver serviços</a></p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Calculadora, caneta e documentos fiscais sobre uma mesa de escritório">
+    </div>
+  </section>
+  <section id="servicos" aria-labelledby="servicos-title">
+    <div class="container">
+      <h2 id="servicos-title">Como ajudamos a sua empresa</h2>
+      <p class="section-sub">Serviços fictícios de demonstração, com linguagem simples e sem juridiquês.</p>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Profissionais analisando gráficos e planejando em uma mesa de reunião">
+          <div class="card-body"><h3>Abertura e regularização</h3><p>Abertura de CNPJ, escolha do regime tributário e regularização de empresas paradas.</p><p class="price">Abertura a partir de R$ 350</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Notebook exibindo gráficos financeiros ao lado de documentos">
+          <div class="card-body"><h3>Impostos e obrigações</h3><p>Apuração de impostos, emissão de guias, declarações e calendário de vencimentos em dia.</p><p class="price">Planos a partir de R$ 199/mês</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Aperto de mãos entre contador e cliente em sinal de parceria">
+          <div class="card-body"><h3>Folha e departamento pessoal</h3><p>Admissões, folha de pagamento, férias, 13º salário e obrigações trabalhistas.</p><p class="price">A partir de R$ 49 por funcionário</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="catalogo" aria-labelledby="catalogo-title">
+    <div class="container">
+      <h2 id="catalogo-title">Serviços por área</h2>
+      <p class="section-sub">Use os filtros por área ou busque pelo nome do serviço.</p>
+      <div class="search-row">
+        <label for="busca">Buscar serviço</label>
+        <input type="search" id="busca" placeholder="Ex.: MEI, folha, imposto, abertura...">
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar por área">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="fiscal">Fiscal</button>
+        <button type="button" class="filter-btn" data-filter="pessoal">Departamento pessoal</button>
+        <button type="button" class="filter-btn" data-filter="abertura">Abertura e societário</button>
+        <button type="button" class="filter-btn" data-filter="consultoria">Consultoria</button>
+      </div>
+      <div class="cards" id="catalogoGrid">
+        <article class="card catalog-item" data-category="fiscal" data-name="imposto simples nacional guia das fiscal"><div class="card-body"><h3>Simples Nacional</h3><p>Apuração mensal, emissão da guia DAS e acompanhamento do faturamento.</p><p class="price">Incluso nos planos mensais</p></div></article>
+        <article class="card catalog-item" data-category="fiscal" data-name="mei desenquadramento declaracao anual fiscal"><div class="card-body"><h3>Atendimento ao MEI</h3><p>Declaração anual, guias mensais e orientação para desenquadramento sem multa surpresa.</p><p class="price">A partir de R$ 59/mês</p></div></article>
+        <article class="card catalog-item" data-category="pessoal" data-name="folha pagamento pessoal admissao ferias"><div class="card-body"><h3>Folha de pagamento</h3><p>Processamento completo da folha, admissões, rescisões, férias e 13º salário.</p><p class="price">A partir de R$ 49/funcionário</p></div></article>
+        <article class="card catalog-item" data-category="pessoal" data-name="esocial pessoal obrigacoes trabalhistas"><div class="card-body"><h3>eSocial e obrigações</h3><p>Envio de eventos do eSocial e acompanhamento das obrigações trabalhistas.</p><p class="price">Incluso nos planos com folha</p></div></article>
+        <article class="card catalog-item" data-category="abertura" data-name="abertura empresa cnpj societario"><div class="card-body"><h3>Abertura de empresa</h3><p>Do contrato social ao CNPJ e alvarás, com escolha do regime mais econômico.</p><p class="price">A partir de R$ 350</p></div></article>
+        <article class="card catalog-item" data-category="abertura" data-name="regularizacao baixa alteracao contratual societario abertura"><div class="card-body"><h3>Alterações e baixa</h3><p>Alteração contratual, mudança de endereço ou atividade e baixa de empresa.</p><p class="price">Sob consulta</p></div></article>
+        <article class="card catalog-item" data-category="consultoria" data-name="planejamento tributario consultoria regime"><div class="card-body"><h3>Planejamento tributário</h3><p>Comparativo entre Simples, Presumido e Real para pagar o imposto correto, sem excesso.</p><p class="price">Sob consulta</p></div></article>
+        <article class="card catalog-item" data-category="consultoria" data-name="consultoria fluxo caixa relatorios gerenciais"><div class="card-body"><h3>Relatórios gerenciais</h3><p>Resumo mensal em linguagem simples: quanto entrou, quanto saiu e quanto é imposto.</p><p class="price">Incluso nos planos completos</p></div></article>
+      </div>
+      <p id="semResultado" class="hidden">Nenhum serviço encontrado para essa busca ou filtro.</p>
+    </div>
+  </section>
+  <section id="simulador" aria-labelledby="simulador-title">
+    <div class="container">
+      <h2 id="simulador-title">Simulador de honorários mensais</h2>
+      <p class="section-sub">Informe o perfil da empresa para ver uma estimativa fictícia de mensalidade. É só uma simulação — nenhum dado é enviado.</p>
+      <div class="sim-wrap">
+        <div class="sim-box">
+          <h3>Monte sua simulação</h3>
+          <form class="sim-form" id="simForm">
+            <div>
+              <label for="empresa">Nome da empresa (fictício)</label>
+              <input type="text" id="empresa" placeholder="Ex.: Padaria do Bairro LTDA" required>
+            </div>
+            <div>
+              <label for="tipo">Tipo de empresa</label>
+              <select id="tipo" required>
+                <option value="" selected>Selecione o tipo</option>
+                <option value="mei">MEI</option>
+                <option value="me">Microempresa (ME)</option>
+                <option value="epp">Pequeno porte (EPP)</option>
+              </select>
+            </div>
+            <div>
+              <label for="funcionarios">Número de funcionários</label>
+              <select id="funcionarios" required>
+                <option value="" selected>Selecione a faixa</option>
+                <option value="0">Nenhum</option>
+                <option value="3">1 a 3</option>
+                <option value="10">4 a 10</option>
+                <option value="20">11 a 20</option>
+              </select>
+            </div>
+            <div>
+              <label for="notas">Notas fiscais por mês</label>
+              <select id="notas" required>
+                <option value="" selected>Selecione a faixa</option>
+                <option value="10">Até 10</option>
+                <option value="50">11 a 50</option>
+                <option value="150">51 a 150</option>
+                <option value="300">Mais de 150</option>
+              </select>
+            </div>
+            <button class="btn" type="submit">Calcular mensalidade estimada</button>
+          </form>
+        </div>
+        <div class="result-box" id="resultado" aria-live="polite">
+          <h3>Resultado da simulação</h3>
+          <p>Preencha o formulário ao lado e clique em calcular para ver a estimativa fictícia de honorários mensais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="depoimentos" aria-labelledby="depoimentos-title">
+    <div class="container">
+      <h2 id="depoimentos-title">Depoimentos</h2>
+      <p class="section-sub">Depoimentos fictícios, apenas para demonstração do layout.</p>
+      <div class="testimonials">
+        <article class="testimonial"><h3>Saí do MEI sem dor de cabeça</h3><div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div><p>“Quando meu faturamento passou do limite do MEI, a equipe cuidou de tudo e explicou cada passo.”</p><footer>Juliana P. — loja de roupas (fictício)</footer></article>
+        <article class="testimonial"><h3>Imposto sempre em dia</h3><div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div><p>“Recebo as guias com antecedência e um resumo simples do mês. Nunca mais paguei multa por atraso.”</p><footer>Roberto A. — oficina (fictício)</footer></article>
+        <article class="testimonial"><h3>Folha sem erro</h3><div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div><p>“Com 8 funcionários, a folha era meu maior problema. Hoje só confiro o resumo e aprovo.”</p><footer>Camila T. — clínica (fictício)</footer></article>
+      </div>
+    </div>
+  </section>
+  <section id="contato" aria-labelledby="contato-title">
+    <div class="container">
+      <h2 id="contato-title">Contato e horários</h2>
+      <p class="section-sub">Endereço e contatos fictícios, apenas para demonstração.</p>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3>Fale com a ContaCerta</h3>
+          <ul>
+            <li><strong>Endereço:</strong> Avenida Central, 456 — Centro, São Roque-SP (fictício)</li>
+            <li><strong>Telefone / WhatsApp:</strong> (11) 90000-0000</li>
+            <li><strong>E-mail:</strong> contato@contacerta.example.com</li>
+          </ul>
+          <p><a class="btn" href="https://wa.me/5511900000000" target="_blank" rel="noopener">Chamar no WhatsApp (fictício)</a></p>
+        </div>
+        <div class="contact-box">
+          <h3>Horários de funcionamento</h3>
+          <ul>
+            <li>Segunda a sexta: 8h30 às 17h30</li>
+            <li>Sábado: fechado</li>
+            <li>Domingo: fechado</li>
+            <li>Atendimento online: em dias úteis (demonstração)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>ContaCerta Contabilidade</strong> — negócio fictício criado para demonstração.</p>
+    <p>Site de demonstração criado por Vinícius Almendanha de Souza — Desenvolvedor Web (HTML, JavaScript e Web Design)</p>
+    <p>Imagens: Unsplash. Nenhum serviço, preço ou atendimento deste site é real.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var menuBtn=document.getElementById('menuBtn');var nav=document.getElementById('mainNav');
+  menuBtn.addEventListener('click',function(){var open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open?'true':'false');});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}});
+  var filterBtns=document.querySelectorAll('.filter-btn');var items=document.querySelectorAll('.catalog-item');var busca=document.getElementById('busca');var semResultado=document.getElementById('semResultado');var filtroAtual='todos';
+  function aplicarFiltro(){var termo=(busca.value||'').toLowerCase().trim();var visiveis=0;items.forEach(function(item){var cat=item.getAttribute('data-category');var nome=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();var okCat=(filtroAtual==='todos'||cat===filtroAtual);var okBusca=(!termo||nome.indexOf(termo)!==-1);var show=okCat&&okBusca;item.style.display=show?'':'none';if(show)visiveis++;});semResultado.classList.toggle('hidden',visiveis!==0);}
+  filterBtns.forEach(function(btn){btn.addEventListener('click',function(){filterBtns.forEach(function(b){b.classList.remove('active');});btn.classList.add('active');filtroAtual=btn.getAttribute('data-filter');aplicarFiltro();});});
+  busca.addEventListener('input',aplicarFiltro);
+  var base={mei:59,me:199,epp:349};var tipoLabel={mei:'MEI',me:'Microempresa (ME)',epp:'Pequeno porte (EPP)'};
+  var form=document.getElementById('simForm');var resultado=document.getElementById('resultado');
+  form.addEventListener('submit',function(e){e.preventDefault();var nome=document.getElementById('empresa').value.trim()||'Sua empresa';var tipo=document.getElementById('tipo').value;var func=parseInt(document.getElementById('funcionarios').value,10);var notas=parseInt(document.getElementById('notas').value,10);var total=base[tipo]+(func*49)+(notas>50?80:0)+(notas>150?90:0);resultado.innerHTML='<h3>Resultado da simulação</h3>'+'<p><strong>Empresa:</strong> '+escapeHtml(nome)+'</p>'+'<p><strong>Tipo:</strong> '+tipoLabel[tipo]+'</p>'+'<p><strong>Funcionários (faixa):</strong> '+func+'</p>'+'<p><strong>Notas por mês (faixa):</strong> '+notas+'</p>'+'<p><strong>Mensalidade estimada:</strong> R$ '+total.toFixed(2).replace('.',',')+'</p>'+'<p>Simulação fictícia de demonstração — nenhum orçamento foi gerado e nenhum dado foi enviado.</p>';});
+  function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+})();
+</script>
+</body>
+</html>
