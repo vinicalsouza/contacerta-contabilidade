@@ -70,6 +70,16 @@ form.sim-form label{font-weight:700;display:block;margin-bottom:.3rem}
 footer.site-footer{background:var(--surface2);border-top:1px solid var(--border);padding:2rem 0;margin-top:1rem}
 footer.site-footer p{color:var(--muted);font-size:.92rem;margin-bottom:.5rem;text-align:center}
 @media (max-width:760px){.hero-grid,.sim-wrap,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:1.9rem}.menu-btn{display:block}nav.main-nav{display:none;width:100%}nav.main-nav.open{display:block}nav.main-nav ul{flex-direction:column;padding:1rem 0}.header-inner{flex-wrap:wrap}}
+/* Acessibilidade (WCAG 2.1 AA) */
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-color-scheme: dark){
+  /* No tema escuro, accent/accent2 são claros: texto branco falha (2.55/2.19) -> texto escuro (7.0/8.15) */
+  .btn,.btn.secondary,.demo-badge,.filter-btn.active,.topbar{color:#0d1826}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}
+  html{scroll-behavior:auto !important}
+}
 </style>
 </head>
 <body>
